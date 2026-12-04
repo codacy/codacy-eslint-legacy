@@ -6,7 +6,7 @@ import os from "os"
 import path from "path"
 
 import { convertResults } from "../convertResults"
-import { executeStubbingMissingPlugins } from "../engineImpl"
+import { executeHandlingPluginFailures } from "../engineImpl"
 
 function createProject(files: Record<string, string>): string {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "codacy-eslint-legacy-"))
@@ -18,11 +18,51 @@ function createProject(files: Record<string, string>): string {
 }
 
 function patternIds(options: CLIEngine.Options): string[] {
-  const [, report] = executeStubbingMissingPlugins(options, ["a.js"])
+  const [, report] = executeHandlingPluginFailures(options, ["a.js"])
   return convertResults(report).map((r) => (r as Issue).patternId)
 }
 
-describe("executeStubbingMissingPlugins", () => {
+describe("executeHandlingPluginFailures", () => {
+  const initialCwd = process.cwd()
+  afterEach(() => process.chdir(initialCwd))
+
+  const packageReadingPlugin = {
+    "node_modules/eslint-plugin-reads-package-codacy-test/package.json": JSON.stringify({
+      name: "eslint-plugin-reads-package-codacy-test",
+      main: "index.js"
+    }),
+    "node_modules/eslint-plugin-reads-package-codacy-test/index.js": `
+      const fs = require("fs")
+      if (fs.existsSync("package.json") && JSON.parse(fs.readFileSync("package.json", "utf8")).version.startsWith("^")) {
+        throw new Error("Invalid version")
+      }
+      module.exports = {
+        rules: {
+          "report-program": { create: (context) => ({ Program: (node) => context.report({ node, message: "found" }) }) }
+        }
+      }
+    `,
+    "package.json": JSON.stringify({ name: "repository", version: "^1.0.0" }),
+    "a.js": "var unused"
+  }
+
+  it("should load a plugin outside the repository when it fails to load inside it, when using Codacy's patterns", () => {
+    const dir = createProject(packageReadingPlugin)
+    process.chdir(dir)
+
+    deepEqual(
+      patternIds({
+        cwd: dir,
+        useEslintrc: false,
+        baseConfig: {
+          plugins: ["reads-package-codacy-test"],
+          rules: { "reads-package-codacy-test/report-program": "error" }
+        }
+      }),
+      ["reads-package-codacy-test_report-program"]
+    )
+  })
+
   const brokenPlugin = {
     "node_modules/eslint-plugin-broken-codacy-test/package.json": JSON.stringify({
       name: "eslint-plugin-broken-codacy-test",
