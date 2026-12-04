@@ -83,16 +83,14 @@ async function main() {
   await docGenerator.downloadDocs(
     (pattern) =>
       `${githubBaseUrl}/jonaskello/eslint-plugin-functional/master/docs/rules/${pattern}.md`,
-    "functional",
-    false
+    "functional"
   )
 
   console.log("Generate import description files")
   await docGenerator.downloadDocs(
     (pattern) =>
       `${githubBaseUrl}/benmosher/eslint-plugin-import/master/docs/rules/${pattern}.md`,
-    "import",
-    false
+    "import"
   )
 
   console.log("Generate jasmine description files")
@@ -189,8 +187,7 @@ async function main() {
   await docGenerator.downloadDocs(
     (pattern) =>
       `${githubBaseUrl}/typescript-eslint/typescript-eslint/master/packages/eslint-plugin/docs/rules/${pattern}.md`,
-    "@typescript-eslint",
-    false
+    "@typescript-eslint"
   )
 
   console.log("Generate vue description files")
@@ -211,8 +208,7 @@ async function main() {
   await docGenerator.downloadDocs(
     (pattern) =>
       `${githubBaseUrl}/sindresorhus/eslint-plugin-unicorn/main/docs/rules/${pattern}.md`,
-    "unicorn",
-    false
+    "unicorn"
   )
 
   console.log("Generate @salesforce/aura description files")

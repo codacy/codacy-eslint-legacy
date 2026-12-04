@@ -144,8 +144,7 @@ export class DocGenerator {
 
   downloadDocs(
     urlFromPatternId: (patternId: string) => string,
-    prefix: string = "",
-    rejectOnError: boolean = true
+    prefix: string = ""
   ) {
     const patterns =
       prefix.length > 0
@@ -162,12 +161,7 @@ export class DocGenerator {
           ".md"
         return writeFile(filename, text)
       } else {
-        const message = `Failed to retrieve docs for ${pattern} from ${url}`
-        if (rejectOnError) return Promise.reject(message)
-        else {
-          console.log(`${message}. Skipping`)
-          Promise.resolve()
-        }
+        console.log(`Failed to retrieve docs for ${pattern} from ${url}. Skipping`)
       }
     })
     return Promise.all(promises)
