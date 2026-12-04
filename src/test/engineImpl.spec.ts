@@ -33,7 +33,7 @@ describe("executeHandlingPluginFailures", () => {
     }),
     "node_modules/eslint-plugin-reads-package-codacy-test/index.js": `
       const fs = require("fs")
-      if (fs.existsSync("package.json") && JSON.parse(fs.readFileSync("package.json", "utf8")).version.startsWith("^")) {
+      if (fs.existsSync("package.json") && String(JSON.parse(fs.readFileSync("package.json", "utf8")).version).startsWith("^")) {
         throw new Error("Invalid version")
       }
       module.exports = {
