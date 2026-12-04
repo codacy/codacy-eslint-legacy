@@ -29,8 +29,7 @@ export const engineImpl: Engine = async function (
   const filesToAnalyze = files.length > 0 ? files : ["/src/**"]
   debugWhen(!(files.length > 0), `[codacy]: decided to run tool for all files under /src`)
 
-  const engine = new CLIEngine(options)
-  const eslintResults = engine.executeOnFiles(filesToAnalyze)
+  const [engine, eslintResults] = executeStubbingMissingPlugins(options, filesToAnalyze)
 
   debugRun(() => {
     files.forEach(file => {
@@ -42,4 +41,39 @@ export const engineImpl: Engine = async function (
 
   const issues = convertResults(eslintResults)
   return issues.map((r) => r.relativeTo(srcDirPath))
+}
+
+export function executeStubbingMissingPlugins(
+  options: CLIEngine.Options,
+  files: string[]
+): [CLIEngine, CLIEngine.LintReport] {
+  const stubbedPlugins: Record<string, unknown> = {}
+  for (;;) {
+    const engine = new CLIEngine(options)
+    Object.entries(stubbedPlugins).forEach(([name, plugin]) => engine.addPlugin(name, plugin))
+    try {
+      return [engine, engine.executeOnFiles(files)]
+    } catch (error) {
+      const missingPlugin = missingPluginOf(error)
+      if (options.useEslintrc === false || !missingPlugin || stubbedPlugins[missingPlugin]) throw error
+
+      console.error(`[codacy]: plugin "${missingPlugin}" is not available, linting without it`)
+      stubbedPlugins[missingPlugin] = {
+        rules: {},
+        configs: new Proxy({}, { get: () => ({}) })
+      }
+    }
+  }
+}
+
+interface PluginLoadError {
+  message?: string
+  messageTemplate?: string
+  messageData?: { pluginName?: string }
+}
+
+function missingPluginOf(error: unknown): string | undefined {
+  const { message, messageTemplate, messageData } = (error ?? {}) as PluginLoadError
+  if (messageTemplate === "plugin-missing") return messageData?.pluginName
+  return /^Failed to load plugin '([^']+)' declared in /.exec(message ?? "")?.[1]
 }
