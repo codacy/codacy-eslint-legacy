@@ -15,7 +15,7 @@ export function convertResults(report: CLIEngine.LintReport): ToolResult[] {
       results.push(new FileError(filename, fatalErrors.join("\\n")))
     } else {
       const pairs = messages
-        .filter((r) => r.ruleId && !isBlacklisted(r.ruleId))
+        .filter((r) => r.ruleId && !isBlacklisted(r.ruleId) && !isMissingRuleDefinition(r))
         .map((m) => [m.ruleId, m]) as [string, Linter.LintMessage][]
       pairs.forEach(([ruleId, m]) => {
         const line = m.line
@@ -36,4 +36,8 @@ export function convertResults(report: CLIEngine.LintReport): ToolResult[] {
     }
   })
   return results
+}
+
+function isMissingRuleDefinition(message: Linter.LintMessage): boolean {
+  return message.message === `Definition for rule '${message.ruleId}' was not found.`
 }
