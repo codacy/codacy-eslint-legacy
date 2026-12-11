@@ -35,6 +35,7 @@ Examples of **incorrect** code for this rule:
 
 ```js
 /*eslint no-implied-eval: "error"*/
+/*global window, setTimeout, setInterval, execScript*/
 
 setTimeout("alert('Hi!');", 100);
 
@@ -55,6 +56,7 @@ Examples of **correct** code for this rule:
 
 ```js
 /*eslint no-implied-eval: "error"*/
+/*global setTimeout, setInterval*/
 
 setTimeout(function() {
     alert("Hi!");
@@ -66,6 +68,10 @@ setInterval(function() {
 ```
 
 :::
+
+## Options
+
+This rule has no options.
 
 ## When Not To Use It
 

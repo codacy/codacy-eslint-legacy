@@ -1,5 +1,7 @@
 # ember/no-deprecated-router-transition-methods
 
+💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/ember-cli/eslint-plugin-ember#-configurations).
+
 🔧 This rule is automatically fixable by the [`--fix` CLI option](https://eslint.org/docs/latest/user-guide/command-line-interface#--fix).
 
 <!-- end auto-generated rule header -->
@@ -85,6 +87,8 @@ export default class NewPostController extends Controller {
 ## Migration
 
 The autofixer for this rule will update method calls to use the router service, and will inject the router service as needed.
+
+When the file does not import `@ember/service` yet, the autofixer adds `import { service } from '@ember/service';` for Ember 4.1 and newer, and `import { inject as service } from '@ember/service';` for older versions. The version comes from `settings.ember.version` when it is set, and from the installed `ember-source` otherwise.
 
 ## References
 

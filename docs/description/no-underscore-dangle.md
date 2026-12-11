@@ -6,7 +6,7 @@ rule_type: suggestion
 As far as naming conventions for identifiers go, dangling underscores may be the most polarizing in JavaScript. Dangling underscores are underscores at either the beginning or end of an identifier, such as:
 
 ```js
-var _foo;
+let _foo;
 ```
 
 There is a long history of marking "private" members with dangling underscores in JavaScript, beginning with SpiderMonkey adding nonstandard methods such as `__defineGetter__()`. Since that time, using a single underscore prefix has become the most popular convention for indicating a member is not part of the public interface of an object.
@@ -26,8 +26,8 @@ Examples of **incorrect** code for this rule:
 ```js
 /*eslint no-underscore-dangle: "error"*/
 
-var foo_;
-var __proto__ = {};
+let foo_;
+const __proto__ = {};
 foo._bar();
 ```
 
@@ -40,13 +40,13 @@ Examples of **correct** code for this rule:
 ```js
 /*eslint no-underscore-dangle: "error"*/
 
-var _ = require('underscore');
-var obj = _.contains(items, item);
+const _ = require('underscore');
+const obj = _.contains(items, item);
 obj.__proto__ = {};
-var file = __filename;
+const file = __filename;
 function foo(_bar) {};
-const foo = { onClick(_bar) {} };
-const foo = (_bar) => {};
+const bar = { onClick(_bar) {} };
+const baz = (_bar) => {};
 ```
 
 :::
@@ -74,7 +74,7 @@ Examples of additional **correct** code for this rule with the `{ "allow": ["foo
 ```js
 /*eslint no-underscore-dangle: ["error", { "allow": ["foo_", "_bar"] }]*/
 
-var foo_;
+let foo_;
 foo._bar();
 ```
 
@@ -89,7 +89,7 @@ Examples of **correct** code for this rule with the `{ "allowAfterThis": true }`
 ```js
 /*eslint no-underscore-dangle: ["error", { "allowAfterThis": true }]*/
 
-var a = this.foo_;
+const a = this.foo_;
 this._bar();
 ```
 
@@ -104,8 +104,12 @@ Examples of **correct** code for this rule with the `{ "allowAfterSuper": true }
 ```js
 /*eslint no-underscore-dangle: ["error", { "allowAfterSuper": true }]*/
 
-var a = super.foo_;
-super._bar();
+class Foo extends Bar {
+  doSomething() {
+    const a = super.foo_;
+    super._bar();
+  }
+}
 ```
 
 :::
@@ -119,7 +123,7 @@ Examples of **correct** code for this rule with the `{ "allowAfterThisConstructo
 ```js
 /*eslint no-underscore-dangle: ["error", { "allowAfterThisConstructor": true }]*/
 
-var a = this.constructor.foo_;
+const a = this.constructor.foo_;
 this.constructor._bar();
 ```
 
@@ -138,16 +142,16 @@ class Foo {
   _bar() {}
 }
 
-class Foo {
+class Bar {
   bar_() {}
 }
 
-const o = {
+const o1 = {
   _bar() {}
 };
 
-const o = {
-  bar_() = {}
+const o2 = {
+  bar_() {}
 };
 ```
 
@@ -166,19 +170,19 @@ class Foo {
     _bar;
 }
 
-class Foo {
+class Bar {
     _bar = () => {};
 }
 
-class Foo {
+class Baz {
     bar_;
 }
 
-class Foo {
+class Qux {
     #_bar;
 }
 
-class Foo {
+class FooBar {
     #bar_;
 }
 ```
@@ -195,7 +199,7 @@ Examples of **incorrect** code for this rule with the `{ "allowInArrayDestructur
 /*eslint no-underscore-dangle: ["error", { "allowInArrayDestructuring": false }]*/
 
 const [_foo, _bar] = list;
-const [foo_, ..._bar] = list;
+const [foo_, ..._qux] = list;
 const [foo, [bar, _baz]] = list;
 ```
 
@@ -211,7 +215,7 @@ Examples of **incorrect** code for this rule with the `{ "allowInObjectDestructu
 /*eslint no-underscore-dangle: ["error", { "allowInObjectDestructuring": false }]*/
 
 const { foo, bar: _bar } = collection;
-const { foo, bar, _baz } = collection;
+const { qux, xyz, _baz } = collection;
 ```
 
 :::
@@ -224,7 +228,7 @@ Examples of **correct** code for this rule with the `{ "allowInObjectDestructuri
 /*eslint no-underscore-dangle: ["error", { "allowInObjectDestructuring": false }]*/
 
 const { foo, bar, _baz: { a, b } } = collection;
-const { foo, bar, _baz: baz } = collection;
+const { qux, xyz, _baz: baz } = collection;
 ```
 
 :::
@@ -238,17 +242,17 @@ Examples of **incorrect** code for this rule with the `{ "allowFunctionParams": 
 ```js
 /*eslint no-underscore-dangle: ["error", { "allowFunctionParams": false }]*/
 
-function foo (_bar) {}
-function foo (_bar = 0) {}
-function foo (..._bar) {}
+function foo1 (_bar) {}
+function foo2 (_bar = 0) {}
+function foo3 (..._bar) {}
 
-const foo = function onClick (_bar) {}
-const foo = function onClick (_bar = 0) {}
-const foo = function onClick (..._bar) {}
+const foo4 = function onClick (_bar) {}
+const foo5 = function onClick (_bar = 0) {}
+const foo6 = function onClick (..._bar) {}
 
-const foo = (_bar) => {};
-const foo = (_bar = 0) => {};
-const foo = (..._bar) => {};
+const foo7 = (_bar) => {};
+const foo8 = (_bar = 0) => {};
+const foo9 = (..._bar) => {};
 ```
 
 :::

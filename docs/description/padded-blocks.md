@@ -5,9 +5,6 @@ related_rules:
 - lines-between-class-members
 - padding-line-between-statements
 ---
-
-
-
 Some style guides require block statements to start and end with blank lines. The goal is
 to improve readability by visually separating the block content and the surrounding code.
 

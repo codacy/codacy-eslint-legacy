@@ -33,6 +33,8 @@ Examples of **incorrect** code for this rule:
 ::: incorrect
 
 ```js
+/*eslint no-async-promise-executor: "error"*/
+
 const foo = new Promise(async (resolve, reject) => {
   readFile('foo.txt', function(err, result) {
     if (err) {
@@ -55,6 +57,8 @@ Examples of **correct** code for this rule:
 ::: correct
 
 ```js
+/*eslint no-async-promise-executor: "error"*/
+
 const foo = new Promise((resolve, reject) => {
   readFile('foo.txt', function(err, result) {
     if (err) {
@@ -70,6 +74,10 @@ const result = Promise.resolve(foo);
 
 :::
 
+## Options
+
+This rule has no options.
+
 ## When Not To Use It
 
-If your codebase doesn't support async function syntax, there's no need to enable this rule.
+If your codebase doesn't support `async function` syntax, there's no need to enable this rule.

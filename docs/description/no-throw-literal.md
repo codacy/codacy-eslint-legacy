@@ -19,7 +19,6 @@ Examples of **incorrect** code for this rule:
 
 ```js
 /*eslint no-throw-literal: "error"*/
-/*eslint-env es6*/
 
 throw "error";
 
@@ -29,12 +28,12 @@ throw undefined;
 
 throw null;
 
-var err = new Error();
+const err = new Error();
 throw "an " + err;
 // err is recast to a string literal
 
-var err = new Error();
-throw `${err}`
+const er2 = new Error();
+throw `${err2}`
 
 ```
 
@@ -51,7 +50,7 @@ throw new Error();
 
 throw new Error("error");
 
-var e = new Error("error");
+const e = new Error("error");
 throw e;
 
 try {
@@ -62,6 +61,10 @@ try {
 ```
 
 :::
+
+## Options
+
+This rule has no options.
 
 ## Known Limitations
 
@@ -74,7 +77,7 @@ Examples of **correct** code for this rule, but which do not throw an `Error` ob
 ```js
 /*eslint no-throw-literal: "error"*/
 
-var err = "error";
+const err = "error";
 throw err;
 
 function foo(bar) {
@@ -84,10 +87,10 @@ throw foo("error");
 
 throw new String("error");
 
-var foo = {
+const baz = {
     bar: "error"
 };
-throw foo.bar;
+throw baz.bar;
 ```
 
 :::

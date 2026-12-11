@@ -1,6 +1,6 @@
 # ember/no-unused-services
 
-💡 This rule is manually fixable by [editor suggestions](https://eslint.org/docs/developer-guide/working-with-rules#providing-suggestions).
+💡 This rule is manually fixable by [editor suggestions](https://eslint.org/docs/latest/use/core-concepts#rule-suggestions).
 
 <!-- end auto-generated rule header -->
 
@@ -13,6 +13,8 @@ By removing unused service injections, we can reduce the amount of code we have 
 - The corresponding handlebars template file for a controller or component
 - A mixin or parent class that the current class extends from
 - A child class that extends from the current class
+
+The rule also skips any class that passes its `this` to a function or `new` call (for example `helper(this)`, `obj.method(this)` or `new Foo(this)`). The called code could use any service, so the rule cannot tell which ones are unused. Calls to `get`, `set`, `getProperties` or `setProperties` from `@ember/object` do not count.
 
 Given these significant limitations, the rule is not currently recommended for production usage, but some may find it useful to experiment with. The rule will not be added to the `recommended` configuration unless the limitations can be addressed.
 

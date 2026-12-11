@@ -5,7 +5,10 @@ import { isBlacklisted, isBlacklistedOnlyFromDocumentation } from "./blacklist"
 import { DocGenerator } from "./docGenerator"
 import { defaultEngine } from "./eslintDefaultOptions"
 
-main()
+main().catch((err) => {
+  console.error(err)
+  process.exit(1)
+})
 
 async function main() {
   const docGenerator = new DocGenerator(
@@ -101,9 +104,12 @@ async function main() {
   )
 
   console.log("Generate jest description files")
+  // Pin to the installed version so the docs match the rules we expose
+  // (e.g. `no-if` was removed from master in v28)
+  const jestVersion = require("eslint-plugin-jest/package.json").version
   await docGenerator.downloadDocs(
     (pattern) =>
-      `${githubBaseUrl}/jest-community/eslint-plugin-jest/master/docs/rules/${pattern}.md`,
+      `${githubBaseUrl}/jest-community/eslint-plugin-jest/v${jestVersion}/docs/rules/${pattern}.md`,
     "jest"
   )
 

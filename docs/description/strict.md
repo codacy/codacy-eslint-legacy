@@ -47,10 +47,10 @@ In **ECMAScript** modules, which always have strict mode semantics, the directiv
 
 This rule requires or disallows strict mode directives.
 
-This rule disallows strict mode directives, no matter which option is specified, if ESLint configuration specifies either of the following as [parser options](../use/configure/language-options#specifying-parser-options):
+This rule disallows strict mode directives, no matter which option is specified, if ESLint configuration specifies either of the following as [parser options](../use/configure/language-options#specify-javascript-options):
 
-* `"sourceType": "module"` that is, files are **ECMAScript** modules
-* `"impliedStrict": true` property in the `ecmaFeatures` object
+* `"sourceType": "module"` that is, files are **ECMAScript** modules.
+* `"impliedStrict": true` property in the `ecmaFeatures` object.
 
 This rule disallows strict mode directives, no matter which option is specified, in functions with non-simple parameter lists (for example, parameter lists with default parameter values) because that is a syntax error in **ECMAScript 2016** and later. See the examples of the [function](#function) option.
 
@@ -73,16 +73,16 @@ This rule has a string option:
 
 The `"safe"` option corresponds to the `"global"` option if ESLint considers a file to be a **Node.js** or **CommonJS** module because the configuration specifies either of the following:
 
-* `node` or `commonjs` [environments](../use/configure/language-options#specifying-environments)
-* `"globalReturn": true` property in the `ecmaFeatures` object of [parser options](../use/configure/language-options#specifying-parser-options)
+* `"sourceType": "commonjs"` in [language options](../use/configure/language-options#specify-javascript-options)
+* `"globalReturn": true` property in the `ecmaFeatures` object of [parser options](../use/configure/language-options#specify-parser-options)
 
-Otherwise the `"safe"` option corresponds to the `"function"` option. Note that if `"globalReturn": false` is explicitly specified in the configuration, the `"safe"` option will correspond to the `"function"` option regardless of the specified environment.
+Otherwise the `"safe"` option corresponds to the `"function"` option.
 
 ### global
 
 Examples of **incorrect** code for this rule with the `"global"` option:
 
-::: incorrect
+::: incorrect { "sourceType": "script" }
 
 ```js
 /*eslint strict: ["error", "global"]*/
@@ -93,7 +93,7 @@ function foo() {
 
 :::
 
-::: incorrect
+::: incorrect { "sourceType": "script" }
 
 ```js
 /*eslint strict: ["error", "global"]*/
@@ -105,7 +105,7 @@ function foo() {
 
 :::
 
-::: incorrect
+::: incorrect { "sourceType": "script" }
 
 ```js
 /*eslint strict: ["error", "global"]*/
@@ -121,7 +121,7 @@ function foo() {
 
 Examples of **correct** code for this rule with the `"global"` option:
 
-::: correct
+::: correct { "sourceType": "script" }
 
 ```js
 /*eslint strict: ["error", "global"]*/
@@ -140,7 +140,7 @@ This option ensures that all function bodies are strict mode code, while global 
 
 Examples of **incorrect** code for this rule with the `"function"` option:
 
-::: incorrect
+::: incorrect { "sourceType": "script" }
 
 ```js
 /*eslint strict: ["error", "function"]*/
@@ -153,7 +153,7 @@ function foo() {
 
 :::
 
-::: incorrect
+::: incorrect { "sourceType": "script" }
 
 ```js
 /*eslint strict: ["error", "function"]*/
@@ -170,11 +170,10 @@ function foo() {
 
 :::
 
-::: incorrect
+::: incorrect { "ecmaVersion": 2015, "sourceType": "script" }
 
 ```js
 /*eslint strict: ["error", "function"]*/
-/*eslint-env es6*/
 
 // Illegal "use strict" directive in function with non-simple parameter list.
 // This is a syntax error since ES2016.
@@ -192,7 +191,7 @@ function foo(a = 1) {
 
 Examples of **correct** code for this rule with the `"function"` option:
 
-::: correct
+::: correct { "sourceType": "script" }
 
 ```js
 /*eslint strict: ["error", "function"]*/
@@ -211,7 +210,7 @@ function foo() {
     }
 }());
 
-var foo = (function() {
+const foo2 = (function() {
     "use strict";
 
     return function foo(a = 1) {
@@ -225,7 +224,7 @@ var foo = (function() {
 
 Examples of **incorrect** code for this rule with the `"never"` option:
 
-::: incorrect
+::: incorrect { "sourceType": "script" }
 
 ```js
 /*eslint strict: ["error", "never"]*/
@@ -238,7 +237,7 @@ function foo() {
 
 :::
 
-::: incorrect
+::: incorrect { "sourceType": "script" }
 
 ```js
 /*eslint strict: ["error", "never"]*/
@@ -252,7 +251,7 @@ function foo() {
 
 Examples of **correct** code for this rule with the `"never"` option:
 
-::: correct
+::: correct { "sourceType": "script" }
 
 ```js
 /*eslint strict: ["error", "never"]*/
@@ -271,18 +270,12 @@ This option ensures that all functions are executed in strict mode. A strict mod
 
 Examples of **incorrect** code for this rule with the earlier default option which has been removed:
 
-::: incorrect
-
 ```js
 // "strict": "error"
 
 function foo() {
 }
 ```
-
-:::
-
-::: incorrect
 
 ```js
 // "strict": "error"
@@ -294,11 +287,7 @@ function foo() {
 }());
 ```
 
-:::
-
 Examples of **correct** code for this rule with the earlier default option which has been removed:
-
-::: correct
 
 ```js
 // "strict": "error"
@@ -309,10 +298,6 @@ function foo() {
 }
 ```
 
-:::
-
-::: correct
-
 ```js
 // "strict": "error"
 
@@ -320,10 +305,6 @@ function foo() {
     "use strict";
 }
 ```
-
-:::
-
-::: correct
 
 ```js
 // "strict": "error"
@@ -336,8 +317,6 @@ function foo() {
 }());
 ```
 
-:::
-
 ## When Not To Use It
 
-In a codebase that has both strict and non-strict code, either turn this rule off, or [selectively disable it](../use/configure/rules#disabling-rules) where necessary. For example, functions referencing `arguments.callee` are invalid in strict mode. A [full list of strict mode differences](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode/Transitioning_to_strict_mode#Differences_from_non-strict_to_strict) is available on MDN.
+In a codebase that has both strict and non-strict code, either turn this rule off, or [selectively disable it](../use/configure/rules#disable-rules) where necessary. For example, functions referencing `arguments.callee` are invalid in strict mode. A [full list of strict mode differences](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode/Transitioning_to_strict_mode#Differences_from_non-strict_to_strict) is available on MDN.

@@ -40,7 +40,6 @@ Examples of **correct** code for this rule:
 
 ```js
 /*eslint prefer-numeric-literals: "error"*/
-/*eslint-env es6*/
 
 parseInt(1);
 parseInt(1, 3);
@@ -60,6 +59,10 @@ Number.parseInt(foo, 2);
 ```
 
 :::
+
+## Options
+
+This rule has no options.
 
 ## When Not To Use It
 

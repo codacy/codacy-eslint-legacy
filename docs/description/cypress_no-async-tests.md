@@ -1,6 +1,19 @@
-# Prevent using async/await in Cypress test cases (no-async-tests)
+# cypress/no-async-tests
 
-Cypress tests [that return a promise will error](https://docs.cypress.io/guides/references/error-messages.html#Cypress-detected-that-you-returned-a-promise-from-a-command-while-also-invoking-one-or-more-cy-commands-in-that-promise) and cannot run successfully. An `async` function returns a promise under the hood, so a test using an `async` function will also error.
+📝 Disallow using `async`/`await` in Cypress test cases.
+
+💼 This rule is enabled in the ✅ `recommended` config.
+
+<!-- end auto-generated rule header -->
+
+Cypress commands are queued and run asynchronously after the test function returns.
+An `async` test function returns a promise, so Cypress considers the test finished as soon as that promise resolves, without waiting for the queued `cy` commands.
+Depending on the test code, this has one of the following effects:
+
+- the test passes even though a later `cy` command or assertion fails (see [cypress-io/cypress#4742](https://github.com/cypress-io/cypress/issues/4742)), so real failures go unnoticed
+- Cypress [errors because the test returned a promise while also invoking `cy` commands](https://docs.cypress.io/app/references/error-messages.html#Cypress-detected-that-you-returned-a-promise-from-a-command-while-also-invoking-one-or-more-cy-commands-in-that-promise)
+
+Avoid `async` test functions to keep test results reliable.
 
 ## Rule Details
 
@@ -10,7 +23,7 @@ Examples of **incorrect** code for this rule:
 
 ```js
 describe('my feature', () => {
-  it('my test case', async ()  => {
+  it('my test case', async () => {
     await cy.get('.myClass')
     // other operations
   })
@@ -19,10 +32,8 @@ describe('my feature', () => {
 
 ```js
 describe('my feature', () => {
-  it('my test case', async ()  => {
-    cy
-    .get('.myClass')
-    .click()
+  it('my test case', async () => {
+    cy.get('.myClass').click()
 
     await someAsyncFunction()
   })
@@ -33,12 +44,11 @@ Examples of **correct** code for this rule:
 
 ```js
 describe('my feature', () => {
-  it('my test case', ()  => {
+  it('my test case', () => {
     cy.get('.myClass')
     // other operations
   })
 })
-
 ```
 
 ## When Not To Use It
@@ -47,6 +57,5 @@ If there are genuine use-cases for using `async/await` in your test cases then y
 
 ## Further Reading
 
-- [Commands Are Asynchronous](https://docs.cypress.io/guides/core-concepts/introduction-to-cypress.html#Commands-Are-Asynchronous)
-- [Commands Are Promises](https://docs.cypress.io/guides/core-concepts/introduction-to-cypress.html#Commands-Are-Promises)
-- [Commands Are Not Promises](https://docs.cypress.io/guides/core-concepts/introduction-to-cypress.html#Commands-Are-Not-Promises)
+- [Mixing Async and Sync code](https://on.cypress.io/app/core-concepts/introduction-to-cypress#Mixing-Async-and-Sync-code)
+- [Commands Are Asynchronous](https://on.cypress.io/app/core-concepts/introduction-to-cypress.html#Commands-Are-Asynchronous)

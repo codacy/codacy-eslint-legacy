@@ -280,5 +280,8 @@
     "simple-mock": "^0.8.0",
     "ts-loader": "^9.4.2",
     "ts-node": "^10.9.1"
+  },
+  "overrides": {
+    "postcss-selector-parser": "^6.1.6"
   }
 }
