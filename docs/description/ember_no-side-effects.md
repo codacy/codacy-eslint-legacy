@@ -25,7 +25,7 @@ export default Component.extend({
     this.users = [
       { name: 'Foo', age: 15 },
       { name: 'Bar', age: 16 },
-      { name: 'Baz', age: 15 }
+      { name: 'Baz', age: 15 },
     ];
     this._super(...args);
   },
@@ -40,13 +40,17 @@ export default Component.extend({
     const fifteen = this.users.filterBy('items', 'age', 15);
     this.set('fifteenAmountBad', fifteen.length); // SIDE EFFECT!
     return fifteen;
-  })
+  }),
 });
 ```
 
 ## Configuration
 
-This rule takes an optional object containing:
+<!-- begin auto-generated rule options list -->
 
-- `boolean` -- `catchEvents` -- whether the rule should catch function calls that send actions or events (default `true`)
-- `boolean` -- `checkPlainGetters` -- whether the rule should check plain (non-computed) getters in native classes for side effects (default `true`)
+| Name                | Description                                                                                    | Type    | Default |
+| :------------------ | :--------------------------------------------------------------------------------------------- | :------ | :------ |
+| `catchEvents`       | Whether the rule should catch function calls that send actions or events.                      | Boolean | `true`  |
+| `checkPlainGetters` | Whether the rule should check plain (non-computed) getters in native classes for side effects. | Boolean | `true`  |
+
+<!-- end auto-generated rule options list -->

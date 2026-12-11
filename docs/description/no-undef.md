@@ -1,6 +1,7 @@
 ---
 title: no-undef
 rule_type: problem
+handled_by_typescript: true
 related_rules:
 - no-global-assign
 - no-redeclare
@@ -12,7 +13,7 @@ This rule can help you locate potential ReferenceErrors resulting from misspelli
 
 ## Rule Details
 
-Any reference to an undeclared variable causes a warning, unless the variable is explicitly mentioned in a `/*global ...*/` comment, or specified in the [`globals` key in the configuration file](../use/configure/language-options#using-configuration-files-1). A common use case for these is if you intentionally use globals that are defined elsewhere (e.g. in a script sourced from HTML).
+Any reference to an undeclared variable causes a warning, unless the variable is explicitly mentioned in a `/*global ...*/` comment, or specified in the [`globals` key in the configuration file](../use/configure/language-options#specify-globals). A common use case for these is if you intentionally use globals that are defined elsewhere (e.g. in a script sourced from HTML).
 
 Examples of **incorrect** code for this rule:
 
@@ -21,8 +22,8 @@ Examples of **incorrect** code for this rule:
 ```js
 /*eslint no-undef: "error"*/
 
-var foo = someFunction();
-var bar = a + 1;
+const foo = someFunction();
+const bar = a + 1;
 ```
 
 :::
@@ -35,8 +36,8 @@ Examples of **correct** code for this rule with `global` declaration:
 /*global someFunction, a*/
 /*eslint no-undef: "error"*/
 
-var foo = someFunction();
-var bar = a + 1;
+const foo = someFunction();
+const bar = a + 1;
 ```
 
 :::
@@ -94,49 +95,10 @@ if(typeof a === "string"){}
 
 :::
 
-## Environments
-
-For convenience, ESLint provides shortcuts that pre-define global variables exposed by popular libraries and runtime environments. This rule supports these environments, as listed in [Specifying Environments](../use/configure/language-options#specifying-environments).  A few examples are given below.
-
-### browser
-
-Examples of **correct** code for this rule with `browser` environment:
-
-::: correct
-
-```js
-/*eslint no-undef: "error"*/
-/*eslint-env browser*/
-
-setTimeout(function() {
-    alert("Hello");
-});
-```
-
-:::
-
-### Node.js
-
-Examples of **correct** code for this rule with `node` environment:
-
-::: correct
-
-```js
-/*eslint no-undef: "error"*/
-/*eslint-env node*/
-
-var fs = require("fs");
-module.exports = function() {
-    console.log(fs);
-};
-```
-
-:::
-
 ## When Not To Use It
 
 If explicit declaration of global variables is not to your taste.
 
 ## Compatibility
 
-This rule provides compatibility with treatment of global variables in [JSHint](http://jshint.com/) and [JSLint](http://www.jslint.com).
+This rule provides compatibility with treatment of global variables in [JSHint](https://jshint.com/) and [JSLint](https://www.jslint.com).

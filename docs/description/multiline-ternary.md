@@ -4,9 +4,6 @@ rule_type: layout
 related_rules:
 - operator-linebreak
 ---
-
-
-
 JavaScript allows operands of ternary expressions to be separated by newlines, which can improve the readability of your program.
 
 For example:
@@ -18,9 +15,14 @@ var foo = bar > baz ? value1 : value2;
 The above can be rewritten as the following to improve readability and more clearly delineate the operands:
 
 ```js
+
 var foo = bar > baz ?
     value1 :
     value2;
+
+var foo = bar > baz
+    ? value1
+    : value2;
 ```
 
 ## Rule Details
@@ -74,6 +76,12 @@ foo > bar ?
         value1 :
         value2) :
     value3;
+
+foo > bar
+    ? (baz > qux
+        ? value1
+        : value2)
+    : value3;
 ```
 
 :::
@@ -126,6 +134,12 @@ foo > bar &&
     bar > baz ?
         value1 :
         value2;
+
+foo > bar
+    ? baz > qux
+        ? value1
+        : value2
+    : value3;
 ```
 
 :::

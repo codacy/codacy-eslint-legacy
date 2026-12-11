@@ -9,24 +9,20 @@ related_rules:
 Before ES2015, one must use `Function.prototype.apply()` to call variadic functions.
 
 ```js
-var args = [1, 2, 3, 4];
+const args = [1, 2, 3, 4];
 Math.max.apply(Math, args);
 ```
 
 In ES2015, one can use spread syntax to call variadic functions.
 
 ```js
-/*eslint-env es6*/
-
-var args = [1, 2, 3, 4];
+const args = [1, 2, 3, 4];
 Math.max(...args);
 ```
 
 ## Rule Details
 
 This rule is aimed to flag usage of `Function.prototype.apply()` in situations where spread syntax could be used instead.
-
-## Examples
 
 Examples of **incorrect** code for this rule:
 
@@ -67,7 +63,11 @@ obj.foo.apply(obj, [1, 2, 3]);
 
 :::
 
-Known limitations:
+## Options
+
+This rule has no options.
+
+## Known Limitations
 
 This rule analyzes code statically to check whether or not the `this` argument is changed. So, if the `this` argument is computed in a dynamic expression, this rule cannot detect a violation.
 

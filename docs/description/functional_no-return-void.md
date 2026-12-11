@@ -1,8 +1,17 @@
-# Disallow functions that don't return anything (`functional/no-return-void`)
+<!-- markdownlint-disable -->
+<!-- begin auto-generated rule header -->
 
-💼 This rule is enabled in the following configs: ☑️ `lite`, `no-statements`, ✅ `recommended`, 🔒 `strict`.
+# functional/no-return-void
+
+📝 Disallow functions that don't return anything.
+
+💼 This rule is enabled in the following configs: ☑️ `lite`, ![badge-noStatements](https://img.shields.io/badge/-noStatements-purple.svg) `noStatements`, ✅ `recommended`, 🔒 `strict`.
+
+💭 This rule requires [type information](https://typescript-eslint.io/linting/typed-linting).
 
 <!-- end auto-generated rule header -->
+<!-- markdownlint-restore -->
+<!-- markdownlint-restore -->
 
 Disallow functions that are declared as returning nothing.
 
@@ -13,7 +22,9 @@ In functional programming functions must return something, they cannot return no
 By default, this rule allows function to return `undefined` and `null`.
 
 Note: For performance reasons, this rule does not check implicit return types.
-We recommend using the rule [@typescript-eslint/explicit-function-return-type](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/docs/rules/explicit-function-return-type.md) in conjunction with this rule.
+We recommend using the rule
+[@typescript-eslint/explicit-function-return-type](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/docs/rules/explicit-function-return-type.md)
+in conjunction with this rule.
 
 ### ❌ Incorrect
 

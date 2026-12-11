@@ -19,9 +19,42 @@ Examples of **incorrect** code for this rule:
 ```js
 /*eslint no-self-compare: "error"*/
 
-var x = 10;
+let x = 10;
 if (x === x) {
     x = 20;
+}
+```
+
+:::
+
+## Options
+
+This rule has no options.
+
+## Known Limitations
+
+This rule works by directly comparing the tokens on both sides of the operator. It flags them as problematic if they are structurally identical. However, it doesn't consider possible side effects or that functions may return different objects even when called with the same arguments. As a result, it can produce false positives in some cases, such as:
+
+::: incorrect
+
+```js
+/*eslint no-self-compare: "error"*/
+
+function parseDate(dateStr) {
+  return new Date(dateStr);
+}
+
+if (parseDate('December 17, 1995 03:24:00') === parseDate('December 17, 1995 03:24:00')) {
+  // do something
+}
+
+let counter = 0;
+function incrementUnlessReachedMaximum() {
+  return Math.min(counter += 1, 10);
+}
+
+if (incrementUnlessReachedMaximum() === incrementUnlessReachedMaximum()) {
+  // ...
 }
 ```
 

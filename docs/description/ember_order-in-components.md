@@ -8,6 +8,14 @@ Note: this rule will not be added to the `recommended` configuration because it 
 
 ## Configuration
 
+<!-- begin auto-generated rule options list -->
+
+| Name    | Type  |
+| :------ | :---- |
+| `order` | Array |
+
+<!-- end auto-generated rule options list -->
+
 ```js
 const rules = {
   'ember/order-in-components': [
@@ -34,10 +42,10 @@ const rules = {
         'willClearRender',
         'didDestroyElement',
         'actions',
-        'method'
-      ]
-    }
-  ]
+        'method',
+      ],
+    },
+  ],
 };
 ```
 
@@ -62,7 +70,7 @@ order: [
   'willClearRender',
   'didDestroyElement',
   'actions',
-  ['method', 'empty-method']
+  ['method', 'empty-method'],
 ];
 ```
 
@@ -72,7 +80,7 @@ If you would like to specify ordering for a property type that is not listed, yo
 
 ### Additional Properties
 
-You can find the full list of properties [here](../../lib/utils/property-order.js#L10).
+You can find the full list of properties [in property-order.js](../../lib/utils/property-order.js#L10).
 
 ## Description
 
@@ -93,7 +101,7 @@ You should write code grouped and ordered in this way:
 const {
   Component,
   computed,
-  inject: { service }
+  inject: { service },
 } = Ember;
 const { alias } = computed;
 
@@ -138,18 +146,18 @@ export default Component.extend({
   actions: {
     sneakyAction() {
       return this._secretMethod();
-    }
+    },
   },
 
   // 9. Custom / private methods
   _secretMethod() {
     // custom secret method logic
-  }
+  },
 });
 ```
 
 ## Help Wanted
 
-| Issue | Link |
-| :-- | :-- |
+| Issue                                      | Link                                                                |
+| :----------------------------------------- | :------------------------------------------------------------------ |
 | ❌ Missing native JavaScript class support | [#560](https://github.com/ember-cli/eslint-plugin-ember/issues/560) |

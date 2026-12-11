@@ -19,6 +19,8 @@ This rule requires dependencies to be declared statically in computed properties
 
 This rule has an autofixer that will automatically add missing dependencies to computed properties.
 
+Dependent keys passed in a variable, like `computed(KEY, ...)` or `computed(...KEYS, ...)`, are used when their value is known statically, such as a `const` string or array of strings (also through `Object.freeze()`). Other variables are treated as unknown keys.
+
 ## Examples
 
 Examples of **incorrect** code for this rule:
@@ -29,7 +31,7 @@ import EmberObject, { computed } from '@ember/object';
 export default EmberObject.extend({
   name: computed(function () {
     return `${this.firstName} ${this.lastName}`;
-  })
+  }),
 });
 ```
 
@@ -41,16 +43,20 @@ import EmberObject, { computed } from '@ember/object';
 export default EmberObject.extend({
   name: computed('firstName', 'lastName', function () {
     return `${this.firstName} ${this.lastName}`;
-  })
+  }),
 });
 ```
 
 ## Configuration
 
-This rule takes an optional object containing:
+<!-- begin auto-generated rule options list -->
 
-- `boolean` -- `allowDynamicKeys` -- whether the rule should allow or disallow dynamic (variable / non-string) dependency keys in computed properties (default `true`)
-- `boolean` -- `requireServiceNames` -- whether the rule should require injected service names to be listed as dependency keys in computed properties (default `false`)
+| Name                  | Description                                                                                                       | Type    | Default |
+| :-------------------- | :---------------------------------------------------------------------------------------------------------------- | :------ | :------ |
+| `allowDynamicKeys`    | Whether the rule should allow or disallow dynamic (variable / non-string) dependency keys in computed properties. | Boolean | `true`  |
+| `requireServiceNames` | Whether the rule should require injected service names to be listed as dependency keys in computed properties.    | Boolean | `false` |
+
+<!-- end auto-generated rule options list -->
 
 ## References
 

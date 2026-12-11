@@ -97,7 +97,7 @@ export default class SampleComponent extends Component {
 
   @action
   someAction(newItem) {
-    this.abc = [...abc, newItem];
+    this.abc = [...this.abc, newItem];
   }
 }
 ```
@@ -127,6 +127,21 @@ import { A } from '@ember/array';
 
 const arr = A(['a', 'a', 'b', 'b']);
 arr.uniq();
+```
+
+```js
+/** A `this` property that is only ever assigned with A() is OK too **/
+import { A } from '@ember/array';
+
+class MyClass {
+  constructor() {
+    this.items = A();
+  }
+
+  add(item) {
+    this.items.pushObject(item);
+  }
+}
 ```
 
 ## References

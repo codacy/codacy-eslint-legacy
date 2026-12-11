@@ -4,9 +4,6 @@ rule_type: layout
 further_reading:
 - https://www.emacswiki.org/emacs/SmartTabs
 ---
-
-
-
 Most code conventions require either tabs or spaces be used for indentation. As such, it's usually an error if a single line of code is indented with both tabs and spaces.
 
 ## Rule Details
@@ -21,17 +18,12 @@ Examples of **incorrect** code for this rule:
 /*eslint no-mixed-spaces-and-tabs: "error"*/
 
 function add(x, y) {
-// --->..return x + y;
-
-      return x + y;
+	  return x + y;
 }
 
 function main() {
-// --->var x = 5,
-// --->....y = 7;
-
-    var x = 5,
-        y = 7;
+	var x = 5,
+	    y = 7;
 }
 ```
 
@@ -45,8 +37,7 @@ Examples of **correct** code for this rule:
 /*eslint no-mixed-spaces-and-tabs: "error"*/
 
 function add(x, y) {
-// --->return x + y;
-    return x + y;
+	return x + y;
 }
 ```
 
@@ -68,11 +59,8 @@ Examples of **correct** code for this rule with the `"smart-tabs"` option:
 /*eslint no-mixed-spaces-and-tabs: ["error", "smart-tabs"]*/
 
 function main() {
-// --->var x = 5,
-// --->....y = 7;
-
-    var x = 5,
-        y = 7;
+	var x = 5,
+	    y = 7;
 }
 ```
 

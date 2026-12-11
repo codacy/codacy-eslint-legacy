@@ -15,13 +15,17 @@ If ESLint parses code in strict mode, the parser (instead of this rule) reports 
 
 Examples of **incorrect** code for this rule:
 
-::: incorrect
+::: incorrect { "sourceType": "script" }
 
 ```js
 /*eslint no-delete-var: "error"*/
 
-var x;
+let x;
 delete x;
 ```
 
 :::
+
+## Options
+
+This rule has no options.

@@ -2,8 +2,6 @@
 title: no-tabs
 rule_type: layout
 ---
-
-
 Some style guides don't allow the use of tab characters at all, including within comments.
 
 ## Rule Details
@@ -15,14 +13,16 @@ Examples of **incorrect** code for this rule:
 ::: incorrect
 
 ```js
-var a \t= 2;
+/* eslint no-tabs: "error" */
+
+var a 	= 2;
 
 /**
-* \t\t it's a test function
+* 		 it's a test function
 */
 function test(){}
 
-var x = 1; // \t test
+var x = 1; // 	 test
 ```
 
 :::
@@ -32,6 +32,8 @@ Examples of **correct** code for this rule:
 ::: correct
 
 ```js
+/* eslint no-tabs: "error" */
+
 var a = 2;
 
 /**
@@ -60,10 +62,10 @@ Examples of **correct** code for this rule with the `allowIndentationTabs: true`
 /* eslint no-tabs: ["error", { allowIndentationTabs: true }] */
 
 function test() {
-\tdoSomething();
+	doSomething();
 }
 
-\t// comment with leading indentation tab
+	// comment with leading indentation tab
 ```
 
 :::

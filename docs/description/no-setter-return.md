@@ -1,6 +1,7 @@
 ---
 title: no-setter-return
 rule_type: problem
+handled_by_typescript: true
 related_rules:
 - getter-return
 further_reading:
@@ -32,7 +33,7 @@ Examples of **incorrect** code for this rule:
 ```js
 /*eslint no-setter-return: "error"*/
 
-var foo = {
+const foo = {
     set a(value) {
         this.val = value;
         return value;
@@ -75,7 +76,7 @@ Examples of **correct** code for this rule:
 ```js
 /*eslint no-setter-return: "error"*/
 
-var foo = {
+const foo = {
     set a(value) {
         this.val = value;
     }
@@ -108,3 +109,7 @@ Object.defineProperty(foo, "bar", {
 ```
 
 :::
+
+## Options
+
+This rule has no options.

@@ -7,11 +7,11 @@ further_reading:
 - https://jsdoc.app
 ---
 
+:::important
+This rule was removed in ESLint v9.0.0 and replaced by the [`eslint-plugin-jsdoc`](https://github.com/gajus/eslint-plugin-jsdoc) equivalent.
+:::
 
-
-This rule was [**deprecated**](https://eslint.org/blog/2018/11/jsdoc-end-of-life) in ESLint v5.10.0.
-
-[JSDoc](http://usejsdoc.org) generates application programming interface (API) documentation from specially-formatted comments in JavaScript code. For example, this is a JSDoc comment for a function:
+[JSDoc](https://jsdoc.app) generates application programming interface (API) documentation from specially-formatted comments in JavaScript code. For example, this is a JSDoc comment for a function:
 
 ```js
 /**
@@ -94,7 +94,6 @@ Examples of **correct** code for this rule:
 
 ```js
 /*eslint valid-jsdoc: "error"*/
-/*eslint-env es6*/
 
 /**
  * Add two numbers.
@@ -192,13 +191,12 @@ Examples of additional **incorrect** code for this rule with sample `"prefer": {
 
 ```js
 /*eslint valid-jsdoc: ["error", { "prefer": { "arg": "param", "argument": "param", "class": "constructor", "return": "returns", "virtual": "abstract" } }]*/
-/*eslint-env es6*/
 
 /**
  * Add two numbers.
- * @arg {int} num1 The first number.
- * @arg {int} num2 The second number.
- * @return {int} The sum of the two numbers.
+ * @arg {number} num1 The first number.
+ * @arg {number} num2 The second number.
+ * @return {number} The sum of the two numbers.
  */
 function add(num1, num2) {
     return num1 + num2;
@@ -238,7 +236,6 @@ Examples of additional **incorrect** code for this rule with sample `"preferType
 
 ```js
 /*eslint valid-jsdoc: ["error", { "preferType": { "Boolean": "boolean", "Number": "number", "object": "Object", "String": "string" } }]*/
-/*eslint-env es6*/
 
 /**
  * Add two numbers.
@@ -400,9 +397,9 @@ Example of additional **correct** code for this rule with the `"requireParamDesc
 
 /**
  * Add two numbers.
- * @param {int} num1
- * @param {int} num2
- * @returns {int} The sum of the two numbers.
+ * @param {number} num1
+ * @param {number} num2
+ * @returns {number} The sum of the two numbers.
  */
 function add(num1, num2) {
     return num1 + num2;

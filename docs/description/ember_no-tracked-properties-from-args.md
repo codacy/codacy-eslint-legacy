@@ -1,5 +1,7 @@
 # ember/no-tracked-properties-from-args
 
+💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/ember-cli/eslint-plugin-ember#-configurations).
+
 <!-- end auto-generated rule header -->
 
 Disallow creation of @tracked properties from args.
@@ -15,7 +17,7 @@ Examples of **incorrect** code for this rule:
 
 ```js
 class Example {
-    @tracked someValue = this.args.someValue;
+  @tracked someValue = this.args.someValue;
 }
 ```
 
@@ -23,9 +25,9 @@ Examples of **correct** code for this rule:
 
 ```js
 class Example {
-    get someValue() {
-        return this.args.someValue;
-    }
+  get someValue() {
+    return this.args.someValue;
+  }
 }
 ```
 

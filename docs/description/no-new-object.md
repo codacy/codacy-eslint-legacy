@@ -6,7 +6,6 @@ related_rules:
 - no-new-wrappers
 ---
 
-
 The `Object` constructor is used to create new generic objects in JavaScript, such as:
 
 ```js
@@ -25,7 +24,7 @@ While there are no performance differences between the two approaches, the byte 
 
 ## Rule Details
 
-This rule disallows `Object` constructors.
+This rule disallows calling the `Object` constructor with `new`.
 
 Examples of **incorrect** code for this rule:
 
@@ -37,6 +36,8 @@ Examples of **incorrect** code for this rule:
 var myObject = new Object();
 
 new Object();
+
+var foo = new Object("foo");
 ```
 
 :::
@@ -54,10 +55,12 @@ var myObject = {};
 
 var Object = function Object() {};
 new Object();
+
+var foo = Object("foo");
 ```
 
 :::
 
 ## When Not To Use It
 
-If you wish to allow the use of the `Object` constructor, you can safely turn this rule off.
+If you wish to allow the use of the `Object` constructor with `new`, you can safely turn this rule off.

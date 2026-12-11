@@ -1,6 +1,8 @@
 ---
 title: eqeqeq
 rule_type: suggestion
+further_reading:
+- https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness
 ---
 
 
@@ -36,7 +38,11 @@ if (obj.getStuff() != undefined) { }
 
 :::
 
-The `--fix` option on the command line automatically fixes some problems reported by this rule. A problem is only fixed if one of the operands is a `typeof` expression, or if both operands are literals with the same type.
+The `--fix` option on the command line automatically fixes some problems reported by this rule. A problem is only fixed if a `typeof` expression is compared with a string literal or another `typeof` expression, or if both operands are literals with the same type.
+
+In other cases a suggestion is offered which can change runtime behavior if the operands have different types.
+
+When `==` or `!=` is used to compare with `null`, a second suggestion is offered that also adds a comparison with `undefined`, as in `foo === null || foo === undefined`, to keep comparing with both `null` and `undefined`. This suggestion is only offered when the other operand can be safely repeated, such as `foo` or `foo.bar`.
 
 ## Options
 
@@ -89,17 +95,17 @@ foo === null
 This rule optionally takes a second argument, which should be an object with the following supported properties:
 
 * `"null"`: Customize how this rule treats `null` literals. Possible values:
-    * `always` (default) - Always use === or !==.
-    * `never` - Never use === or !== with `null`.
+    * `always` (default) - Always use `===` or `!==`.
+    * `never` - Never use `===` or `!==` with `null`.
     * `ignore` - Do not apply this rule to `null`.
 
 ### smart
 
 The `"smart"` option enforces the use of `===` and `!==` except for these cases:
 
-* Comparing two literal values
-* Evaluating the value of `typeof`
-* Comparing against `null`
+* Comparing two literal values.
+* Evaluating the value of `typeof`.
+* Comparing against `null`.
 
 Examples of **incorrect** code for the `"smart"` option:
 

@@ -91,9 +91,90 @@ const g = new RegExp("ccc", "v")
 const h = new RegExp("ddd", "giv")
 
 // This rule ignores RegExp calls if the flags could not be evaluated to a static value.
-function f(flags) {
+function i(flags) {
     return new RegExp("eee", flags)
 }
+```
+
+:::
+
+## Options
+
+This rule has one object option:
+
+* `"requireFlag": "u"|"v"` requires a particular Unicode regex flag
+
+### requireFlag: "u"
+
+The `u` flag may be preferred in environments that do not support the `v` flag.
+
+Examples of **incorrect** code for this rule with the `{ "requireFlag": "u" }` option:
+
+:::incorrect
+
+```js
+/*eslint require-unicode-regexp: ["error", { "requireFlag": "u" }] */
+
+const fooEmpty = /foo/;
+
+const fooEmptyRegexp = new RegExp('foo');
+
+const foo = /foo/v;
+
+const fooRegexp = new RegExp('foo', 'v');
+```
+
+:::
+
+Examples of **correct** code for this rule with the `{ "requireFlag": "u" }` option:
+
+:::correct
+
+```js
+/*eslint require-unicode-regexp: ["error", { "requireFlag": "u" }] */
+
+const foo = /foo/u;
+
+const fooRegexp = new RegExp('foo', 'u');
+```
+
+:::
+
+### requireFlag: "v"
+
+The `v` flag may be a better choice when it is supported because it has more
+features than the `u` flag (e.g., the ability to test Unicode properties of strings). It
+does have a stricter syntax, however (e.g., the need to escape certain
+characters within character classes).
+
+Examples of **incorrect** code for this rule with the `{ "requireFlag": "v" }` option:
+
+:::incorrect
+
+```js
+/*eslint require-unicode-regexp: ["error", { "requireFlag": "v" }] */
+
+const fooEmpty = /foo/;
+
+const fooEmptyRegexp = new RegExp('foo');
+
+const foo = /foo/u;
+
+const fooRegexp = new RegExp('foo', 'u');
+```
+
+:::
+
+Examples of **correct** code for this rule with the `{ "requireFlag": "v" }` option:
+
+:::correct
+
+```js
+/*eslint require-unicode-regexp: ["error", { "requireFlag": "v" }] */
+
+const foo = /foo/v;
+
+const fooRegexp = new RegExp('foo', 'v');
 ```
 
 :::
@@ -101,3 +182,27 @@ function f(flags) {
 ## When Not To Use It
 
 If you don't want to warn on regular expressions without either a `u` or a `v` flag, then it's safe to disable this rule.
+
+### Note on `i` flag and `\w`
+
+In some cases, adding the `u` flag to a regular expression using both the `i` flag and the `\w` character class can change its behavior due to Unicode case folding.
+
+For example:
+
+```js
+const regexWithoutU = /^\w+$/i;
+const regexWithU = /^\w+$/iu;
+
+const str = "\u017f\u212a"; // Example Unicode characters
+
+console.log(regexWithoutU.test(str)); // false
+console.log(regexWithU.test(str)); // true
+```
+
+If you prefer to use a non-Unicode-aware regex in this specific case, you can disable this rule using an `eslint-disable` comment:
+
+```js
+/* eslint-disable require-unicode-regexp */
+const regex = /^\w+$/i;
+/* eslint-enable require-unicode-regexp */
+```

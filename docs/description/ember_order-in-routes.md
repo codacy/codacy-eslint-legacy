@@ -8,6 +8,14 @@ Note: this rule will not be added to the `recommended` configuration because it 
 
 ## Configuration
 
+<!-- begin auto-generated rule options list -->
+
+| Name    | Type  |
+| :------ | :---- |
+| `order` | Array |
+
+<!-- end auto-generated rule options list -->
+
 ```js
 const rules = {
   'ember/order-in-routes': [
@@ -31,10 +39,10 @@ const rules = {
         'resetController',
         'deactivate',
         'actions',
-        ['method', 'empty-method']
-      ]
-    }
-  ]
+        ['method', 'empty-method'],
+      ],
+    },
+  ],
 };
 ```
 
@@ -55,10 +63,10 @@ order: [
     'setupController',
     'renderTemplate',
     'resetController',
-    'deactivate'
+    'deactivate',
   ],
   'actions',
-  ['method', 'empty-method']
+  ['method', 'empty-method'],
 ];
 ```
 
@@ -68,7 +76,7 @@ If you would like to specify ordering for a property type that is not listed, yo
 
 ### Additional Properties
 
-You can find the full list of properties [here](../../lib/utils/property-order.js#L10).
+You can find the full list of properties [in property-order.js](../../lib/utils/property-order.js#L10).
 
 ## Description
 
@@ -89,7 +97,7 @@ You should write code grouped and ordered in this way:
 ```js
 const {
   Route,
-  inject: { service }
+  inject: { service },
 } = Ember;
 
 export default Route.extend({
@@ -98,7 +106,7 @@ export default Route.extend({
 
   // 2. Default route's properties
   queryParams: {
-    sortBy: { refreshModel: true }
+    sortBy: { refreshModel: true },
   },
 
   // 3. Custom properties
@@ -132,18 +140,14 @@ export default Route.extend({
   actions: {
     sneakyAction() {
       return this._secretMethod();
-    }
+    },
   },
 
   // 9. Custom / private methods
   _secretMethod() {
     // custom secret method logic
-  }
+  },
 });
 ```
 
-## Help Wanted
-
-| Issue | Link |
-| :-- | :-- |
-| ❌ Missing native JavaScript class support | [#560](https://github.com/ember-cli/eslint-plugin-ember/issues/560) |
+This rule checks ordering only; it does not enforce indentation or other whitespace formatting.

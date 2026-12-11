@@ -2,9 +2,6 @@
 title: keyword-spacing
 rule_type: layout
 ---
-
-
-
 Keywords are syntax elements of JavaScript, such as `try` and `if`.
 These keywords have special meaning to the language and so often appear in a different color in code editors.
 As an important part of the language, style guides often refer to the spacing that should be used around keywords.
@@ -58,11 +55,10 @@ if (foo) {
 
 Examples of **correct** code for this rule with the default `{ "before": true }` option:
 
-::: correct
+::: correct { "parserOptions": { "ecmaFeatures": { "jsx": true } } }
 
-```js
+```jsx
 /*eslint keyword-spacing: ["error", { "before": true }]*/
-/*eslint-env es6*/
 
 if (foo) {
     //...
@@ -77,30 +73,30 @@ let a = [this];
 let b = [function() {}];
 
 // Avoid conflict with `arrow-spacing`
-let a = ()=> this.foo;
+let c = ()=> this.foo;
 
 // Avoid conflict with `block-spacing`
 {function foo() {}}
 
 // Avoid conflict with `comma-spacing`
-let a = [100,this.foo, this.bar];
+let d = [100,this.foo, this.bar];
 
 // Avoid conflict with `computed-property-spacing`
 obj[this.foo] = 0;
 
 // Avoid conflict with `generator-star-spacing`
-function *foo() {}
+function *bar() {}
 
 // Avoid conflict with `key-spacing`
-let obj = {
+let obj1 = {
     foo:function() {}
 };
 
 // Avoid conflict with `object-curly-spacing`
-let obj = {foo: this};
+let obj2 = {foo: this};
 
 // Avoid conflict with `semi-spacing`
-let a = this;function foo() {}
+let e = this;function foo() {}
 
 // Avoid conflict with `space-in-parens`
 (function () {})();
@@ -110,7 +106,7 @@ if ("foo"in {foo: 0}) {}
 if (10+this.foo<= this.bar) {}
 
 // Avoid conflict with `jsx-curly-spacing`
-let a = <A foo={this.foo} bar={function(){}} />
+let f = <A foo={this.foo} bar={function(){}} />
 ```
 
 :::
@@ -173,9 +169,9 @@ if(foo) {
 
 Examples of **correct** code for this rule with the default `{ "after": true }` option:
 
-::: correct
+::: correct { "parserOptions": { "ecmaFeatures": { "jsx": true } } }
 
-```js
+```jsx
 /*eslint keyword-spacing: ["error", { "after": true }]*/
 
 if (foo) {
@@ -190,10 +186,10 @@ if (foo) {
 let a = [this];
 
 // Avoid conflict with `arrow-spacing`
-let a = ()=> this.foo;
+let b = ()=> this.foo;
 
 // Avoid conflict with `comma-spacing`
-let a = [100, this.foo, this.bar];
+let c = [100, this.foo, this.bar];
 
 // Avoid conflict with `computed-property-spacing`
 obj[this.foo] = 0;
@@ -202,42 +198,42 @@ obj[this.foo] = 0;
 function* foo() {}
 
 // Avoid conflict with `key-spacing`
-let obj = {
+let obj1 = {
     foo:function() {}
 };
 
 // Avoid conflict with `func-call-spacing`
-class A {
+class A extends B {
     constructor() {
         super();
     }
 }
 
 // Avoid conflict with `object-curly-spacing`
-let obj = {foo: this};
+let obj2 = {foo: this};
 
 // Avoid conflict with `semi-spacing`
-let a = this;function foo() {}
+let d = this;function bar() {}
 
 // Avoid conflict with `space-before-function-paren`
-function() {}
+(function() {})();
 
 // Avoid conflict with `space-infix-ops`
 if ("foo"in{foo: 0}) {}
 if (10+this.foo<= this.bar) {}
 
 // Avoid conflict with `space-unary-ops`
-function* foo(a) {
+function* baz(a) {
     return yield+a;
 }
 
 // Avoid conflict with `yield-star-spacing`
-function* foo(a) {
+function* qux(a) {
     return yield* a;
 }
 
 // Avoid conflict with `jsx-curly-spacing`
-let a = <A foo={this.foo} bar={function(){}} />
+let e = <A foo={this.foo} bar={function(){}} />
 ```
 
 :::

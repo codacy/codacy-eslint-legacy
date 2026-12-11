@@ -1,5 +1,7 @@
 # ember/no-implicit-injections
 
+💼 This rule is enabled in the ✅ `recommended` [config](https://github.com/ember-cli/eslint-plugin-ember#-configurations).
+
 🔧 This rule is automatically fixable by the [`--fix` CLI option](https://eslint.org/docs/latest/user-guide/command-line-interface#--fix).
 
 <!-- end auto-generated rule header -->
@@ -27,7 +29,6 @@ export default class IndexRoute extends Route {
     return this.store.findAll('rental');
   }
 }
-
 ```
 
 ```js
@@ -79,6 +80,8 @@ export default class IndexController extends Controller {
 
 The autofixer for this rule will update classes and add injections for the configured services.
 
+When the file does not import `@ember/service` yet, the autofixer adds `import { service } from '@ember/service';` for Ember 4.1 and newer, and `import { inject as service } from '@ember/service';` for older versions. The version comes from `settings.ember.version` when it is set, and from the installed `ember-source` otherwise.
+
 ## Configuration
 
 This lint rule will search for instances of `store` used in routes or controllers by default. If you have other services that you would like to check for uses of, the configuration can be overridden.
@@ -94,20 +97,23 @@ Example config:
 ```js
 module.exports = {
   rules: {
-    'ember/no-implicit-injections': ['error', {
-      denyList: [
-        // Ember Responsive Used to Auto Inject the media service in Components/Controllers
-        { service: 'media', moduleNames: ['Component', 'Controller'] },
-        // Ember CLI Flash Used to Auto Inject the flashMessages service in all modules
-        { service: 'flash-messages' },
-        // Check for uses of the store in Routes or Controllers
-        { service: 'store', moduleNames: ['Route', 'Controller'] },
-        // Check for the feature service injected as "featureChecker"
-        { service: 'feature', propertyName: 'featureChecker' },
-      ]
-    }]
-  }
-}
+    'ember/no-implicit-injections': [
+      'error',
+      {
+        denyList: [
+          // Ember Responsive Used to Auto Inject the media service in Components/Controllers
+          { service: 'media', moduleNames: ['Component', 'Controller'] },
+          // Ember CLI Flash Used to Auto Inject the flashMessages service in all modules
+          { service: 'flash-messages' },
+          // Check for uses of the store in Routes or Controllers
+          { service: 'store', moduleNames: ['Route', 'Controller'] },
+          // Check for the feature service injected as "featureChecker"
+          { service: 'feature', propertyName: 'featureChecker' },
+        ],
+      },
+    ],
+  },
+};
 ```
 
 ## References

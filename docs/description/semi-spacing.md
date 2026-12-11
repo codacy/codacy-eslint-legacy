@@ -8,9 +8,6 @@ related_rules:
 - block-spacing
 - space-in-parens
 ---
-
-
-
 JavaScript allows you to place unnecessary spaces before or after a semicolon.
 
 Disallowing or enforcing space around a semicolon can improve the readability of your program.

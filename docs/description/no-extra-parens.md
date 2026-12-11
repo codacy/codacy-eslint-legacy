@@ -8,9 +8,6 @@ related_rules:
 further_reading:
 - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_Precedence
 ---
-
-
-
 This rule restricts the use of parentheses to only where they are necessary.
 
 ## Rule Details
@@ -44,19 +41,19 @@ In this case, the rule will not try to remove the parentheses around `"use stric
 
 This rule has a string option:
 
-* `"all"` (default) disallows unnecessary parentheses around *any* expression
-* `"functions"` disallows unnecessary parentheses *only* around function expressions
+* `"all"` (default) disallows unnecessary parentheses around *any* expression.
+* `"functions"` disallows unnecessary parentheses *only* around function expressions.
 
 This rule has an object option for exceptions to the `"all"` option:
 
-* `"conditionalAssign": false` allows extra parentheses around assignments in conditional test expressions
-* `"returnAssign": false` allows extra parentheses around assignments in `return` statements
-* `"nestedBinaryExpressions": false` allows extra parentheses in nested binary expressions
-* `"ternaryOperandBinaryExpressions": false` allows extra parentheses around binary expressions that are operands of ternary `?:`
+* `"conditionalAssign": false` allows extra parentheses around assignments in conditional test expressions.
+* `"returnAssign": false` allows extra parentheses around assignments in `return` statements.
+* `"nestedBinaryExpressions": false` allows extra parentheses in nested binary expressions.
+* `"ternaryOperandBinaryExpressions": false` allows extra parentheses around binary expressions that are operands of ternary `?:`.
 * `"ignoreJSX": "none|all|multi-line|single-line"` allows extra parentheses around no/all/multi-line/single-line JSX components. Defaults to `none`.
-* `"enforceForArrowConditionals": false` allows extra parentheses around ternary expressions which are the body of an arrow function
-* `"enforceForSequenceExpressions": false` allows extra parentheses around sequence expressions
-* `"enforceForNewInMemberExpressions": false` allows extra parentheses around `new` expressions in member expressions
+* `"enforceForArrowConditionals": false` allows extra parentheses around ternary expressions which are the body of an arrow function.
+* `"enforceForSequenceExpressions": false` allows extra parentheses around sequence expressions.
+* `"enforceForNewInMemberExpressions": false` allows extra parentheses around `new` expressions in member expressions.
 * `"enforceForFunctionPrototypeMethods": false` allows extra parentheses around immediate `.call` and `.apply` method calls on function expressions and around function expressions in the same context.
 * `"allowParensAfterCommentPattern": "any-string-pattern"` allows extra parentheses preceded by a comment that matches a regular expression.
 
@@ -82,8 +79,6 @@ for (a of (b));
 typeof (a);
 
 (Object.prototype.toString.call());
-
-(function(){} ? a() : b());
 
 class A {
     [(x)] = 1;
@@ -159,11 +154,11 @@ Examples of **correct** code for this rule with the `"all"` and `{ "returnAssign
 ```js
 /* eslint no-extra-parens: ["error", "all", { "returnAssign": false }] */
 
-function a(b) {
+function a1(b) {
   return (b = 1);
 }
 
-function a(b) {
+function a2(b) {
   return b ? (c = d) : (c = e);
 }
 
@@ -214,12 +209,12 @@ foo ? bar : (baz || qux);
 
 Examples of **correct** code for this rule with the `all` and `{ "ignoreJSX": "all" }` options:
 
-::: correct
+::: correct { "parserOptions": { "ecmaFeatures": { "jsx": true } } }
 
-```js
+```jsx
 /* eslint no-extra-parens: ["error", "all", { ignoreJSX: "all" }] */
-const Component = (<div />)
-const Component = (
+const ThisComponent = (<div />)
+const ThatComponent = (
     <div
         prop={true}
     />
@@ -230,28 +225,28 @@ const Component = (
 
 Examples of **incorrect** code for this rule with the `all` and `{ "ignoreJSX": "multi-line" }` options:
 
-::: incorrect
+::: incorrect { "parserOptions": { "ecmaFeatures": { "jsx": true } } }
 
-```js
+```jsx
 /* eslint no-extra-parens: ["error", "all", { ignoreJSX: "multi-line" }] */
-const Component = (<div />)
-const Component = (<div><p /></div>)
+const ThisComponent = (<div />)
+const ThatComponent = (<div><p /></div>)
 ```
 
 :::
 
 Examples of **correct** code for this rule with the `all` and `{ "ignoreJSX": "multi-line" }` options:
 
-::: correct
+::: correct { "parserOptions": { "ecmaFeatures": { "jsx": true } } }
 
-```js
+```jsx
 /* eslint no-extra-parens: ["error", "all", { ignoreJSX: "multi-line" }] */
-const Component = (
+const ThisComponent = (
     <div>
         <p />
     </div>
 )
-const Component = (
+const ThatComponent = (
     <div
         prop={true}
     />
@@ -262,16 +257,16 @@ const Component = (
 
 Examples of **incorrect** code for this rule with the `all` and `{ "ignoreJSX": "single-line" }` options:
 
-::: incorrect
+::: incorrect { "parserOptions": { "ecmaFeatures": { "jsx": true } } }
 
-```js
+```jsx
 /* eslint no-extra-parens: ["error", "all", { ignoreJSX: "single-line" }] */
-const Component = (
+const ThisComponent = (
     <div>
         <p />
     </div>
 )
-const Component = (
+const ThatComponent = (
     <div
         prop={true}
     />
@@ -282,12 +277,12 @@ const Component = (
 
 Examples of **correct** code for this rule with the `all` and `{ "ignoreJSX": "single-line" }` options:
 
-::: correct
+::: correct { "parserOptions": { "ecmaFeatures": { "jsx": true } } }
 
-```js
+```jsx
 /* eslint no-extra-parens: ["error", "all", { ignoreJSX: "single-line" }] */
-const Component = (<div />)
-const Component = (<div><p /></div>)
+const ThisComponent = (<div />)
+const ThatComponent = (<div><p /></div>)
 ```
 
 :::

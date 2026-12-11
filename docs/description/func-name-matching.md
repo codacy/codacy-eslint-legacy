@@ -6,7 +6,7 @@ rule_type: suggestion
 
 ## Rule Details
 
-This rule requires function names to match the name of the variable or property to which they are assigned. The rule will ignore property assignments where the property name is a literal that is not a valid identifier in the ECMAScript version specified in your configuration (default ES5).
+This rule requires function names to match the name of the variable or property to which they are assigned. The rule will ignore property assignments where the property name is a literal that is not a valid identifier in the ECMAScript version specified by `languageOptions.ecmaVersion` (default: `"latest"`).
 
 Examples of **incorrect** code for this rule:
 
@@ -15,11 +15,11 @@ Examples of **incorrect** code for this rule:
 ```js
 /*eslint func-name-matching: "error"*/
 
-var foo = function bar() {};
+let foo = function bar() {};
 foo = function bar() {};
+const obj = {foo: function bar() {}};
 obj.foo = function bar() {};
 obj['foo'] = function bar() {};
-var obj = {foo: function bar() {}};
 ({['foo']: function bar() {}});
 
 class C {
@@ -34,11 +34,11 @@ class C {
 ```js
 /*eslint func-name-matching: ["error", "never"] */
 
-var foo = function foo() {};
+let foo = function foo() {};
 foo = function foo() {};
+const obj = {foo: function foo() {}};
 obj.foo = function foo() {};
 obj['foo'] = function foo() {};
-var obj = {foo: function foo() {}};
 ({['foo']: function foo() {}});
 
 class C {
@@ -54,26 +54,25 @@ Examples of **correct** code for this rule:
 
 ```js
 /*eslint func-name-matching: "error"*/
-/*eslint func-name-matching: ["error", "always"]*/ // these are equivalent
-/*eslint-env es6*/
+// equivalent to /*eslint func-name-matching: ["error", "always"]*/
 
-var foo = function foo() {};
-var foo = function() {};
-var foo = () => {};
+const foo = function foo() {};
+const foo1 = function() {};
+const foo2 = () => {};
 foo = function foo() {};
 
+const obj = {foo: function foo() {}};
 obj.foo = function foo() {};
 obj['foo'] = function foo() {};
 obj['foo//bar'] = function foo() {};
 obj[foo] = function bar() {};
 
-var obj = {foo: function foo() {}};
-var obj = {[foo]: function bar() {}};
-var obj = {'foo//bar': function foo() {}};
-var obj = {foo: function() {}};
+const obj1 = {[foo]: function bar() {}};
+const obj2 = {'foo//bar': function foo() {}};
+const obj3 = {foo: function() {}};
 
 obj['x' + 2] = function bar(){};
-var [ bar ] = [ function bar(){} ];
+const [ bar ] = [ function bar(){} ];
 ({[foo]: function bar() {}})
 
 class C {
@@ -101,25 +100,25 @@ module['exports'] = function foo(name) {};
 
 ```js
 /*eslint func-name-matching: ["error", "never"] */
-/*eslint-env es6*/
 
-var foo = function bar() {};
-var foo = function() {};
-var foo = () => {};
+let foo = function bar() {};
+const foo1 = function() {};
+const foo2 = () => {};
 foo = function bar() {};
 
+const obj = {foo: function bar() {}};
 obj.foo = function bar() {};
 obj['foo'] = function bar() {};
 obj['foo//bar'] = function foo() {};
 obj[foo] = function foo() {};
 
-var obj = {foo: function bar() {}};
-var obj = {[foo]: function foo() {}};
-var obj = {'foo//bar': function foo() {}};
-var obj = {foo: function() {}};
+const obj1 = {foo: function bar() {}};
+const obj2 = {[foo]: function foo() {}};
+const obj3 = {'foo//bar': function foo() {}};
+const obj4 = {foo: function() {}};
 
 obj['x' + 2] = function bar(){};
-var [ bar ] = [ function bar(){} ];
+const [ bar ] = [ function bar(){} ];
 ({[foo]: function bar() {}})
 
 class C {
@@ -157,8 +156,8 @@ Examples of **correct** code for the `{ considerPropertyDescriptor: true }` opti
 
 ```js
 /*eslint func-name-matching: ["error", { "considerPropertyDescriptor": true }]*/
-/*eslint func-name-matching: ["error", "always", { "considerPropertyDescriptor": true }]*/ // these are equivalent
-var obj = {};
+// equivalent to /*eslint func-name-matching: ["error", "always", { "considerPropertyDescriptor": true }]*/
+const obj = {};
 Object.create(obj, {foo:{value: function foo() {}}});
 Object.defineProperty(obj, 'bar', {value: function bar() {}});
 Object.defineProperties(obj, {baz:{value: function baz() {} }});
@@ -173,8 +172,8 @@ Examples of **incorrect** code for the `{ considerPropertyDescriptor: true }` op
 
 ```js
 /*eslint func-name-matching: ["error", { "considerPropertyDescriptor": true }]*/
-/*eslint func-name-matching: ["error", "always", { "considerPropertyDescriptor": true }]*/ // these are equivalent
-var obj = {};
+// equivalent to /*eslint func-name-matching: ["error", "always", { "considerPropertyDescriptor": true }]*/
+const obj = {};
 Object.create(obj, {foo:{value: function bar() {}}});
 Object.defineProperty(obj, 'bar', {value: function baz() {}});
 Object.defineProperties(obj, {baz:{value: function foo() {} }});
@@ -193,7 +192,7 @@ Examples of **incorrect** code for the `{ includeCommonJSModuleExports: true }` 
 
 ```js
 /*eslint func-name-matching: ["error", { "includeCommonJSModuleExports": true }]*/
-/*eslint func-name-matching: ["error", "always", { "includeCommonJSModuleExports": true }]*/ // these are equivalent
+// equivalent to /*eslint func-name-matching: ["error", "always", { "includeCommonJSModuleExports": true }]*/
 
 module.exports = function foo(name) {};
 module['exports'] = function foo(name) {};
